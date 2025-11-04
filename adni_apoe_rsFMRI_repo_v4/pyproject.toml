@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adni-apoe-rsfmri"
+version = "1.0.0"
+authors = [{name = "khaled_gad"}]
+description = "ADNI APOE rs-fMRI pipeline (GLM + NBS)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "scipy",
+  "pandas",
+  "matplotlib",
+  "nibabel",
+  "nilearn",
+  "scikit-learn"
+]
+
+[project.scripts]
+adni-tables = "src.cli.tables_runner:main"
+adni-atlas-coords = "src.cli.atlas_coords_from_nifti:main"
+
+adni-unzip = "src.cli.unzipper:main"
+adni-dcm2niix = "src.cli.dcm2niix_runner:main"
+adni-preprocess = "src.cli.preprocess_runner:main"
+adni-connectomes = "src.cli.connectome_builder:main"
+adni-stats = "src.cli.stats_runner:main"
